@@ -336,7 +336,7 @@ const QUIZ_QUESTIONS = [
 ];
 
 // DOM Elements
-const navButtons = document.querySelectorAll(".nav-btn");
+const navButtons = document.querySelectorAll(".nav-btn[data-view]");
 const views = document.querySelectorAll(".view");
 const jumpButtons = document.querySelectorAll("[data-jump]");
 
