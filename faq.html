@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="38" height="38" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >☰</button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="FAQ navigation">
+        <a class="nav-btn nav-link" href="intro.html">Intro</a>
+        <a class="nav-btn nav-link" href="index.html">Learn &amp; Quiz</a>
+        <a class="nav-btn nav-link" href="suspicious-links.html">Link Safety</a>
+        <a class="nav-btn nav-link active" href="faq.html">FAQ</a>
+        <a class="nav-btn nav-link" href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 3rem;">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Help &amp; Answers</p>
+        <h1 style="margin: 0 0 0.25rem;">Frequently Asked Questions</h1>
+        <p class="section-sub">Clear, practical answers to common cyber safety and lawful reporting questions.</p>
+      </div>
+    </div>
+
+    <div class="quiz-options" style="max-width: 820px;">
+      <details class="ref-card" open>
+        <summary style="cursor: pointer; font-weight: 700; font-size: 1.05rem;">
+          What should I do first if I clicked a phishing link?
+        </summary>
+        <p style="color: var(--muted); margin: 0.75rem 0 0;">
+          Close the page immediately without entering any details. If a file downloaded, disconnect from Wi-Fi/mobile data,
+          run a security scan, and change any affected passwords from a separate, clean device.
+        </p>
+      </details>
+
+      <details class="ref-card">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 1.05rem;">
+          Can I recover money lost to an online scam?
+        </summary>
+        <p style="color: var(--muted); margin: 0.75rem 0 0;">
+          Acting immediately gives the best chance. Contact your bank or payment app's official fraud desk to request a freeze
+          or chargeback, save all transaction IDs and chat screenshots, and file an official cybercrime report.
+        </p>
+      </details>
+
+      <details class="ref-card">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 1.05rem;">
+          Are "cyber recovery agents" on social media legitimate?
+        </summary>
+        <p style="color: var(--muted); margin: 0.75rem 0 0;">
+          No. People claiming they can "hack back" or recover stolen funds for a fee are secondary scammers.
+          Only your bank, payment provider, and official law enforcement can lawfully assist.
+        </p>
+      </details>
+
+      <details class="ref-card">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 1.05rem;">
+          Why is an authenticator app or passkey safer than SMS codes?
+        </summary>
+        <p style="color: var(--muted); margin: 0.75rem 0 0;">
+          SMS codes can be intercepted through SIM-swap attacks. Authenticator apps and passkeys stay tied to your physical device
+          and are much harder for attackers to steal remotely.
+        </p>
+      </details>
+
+      <details class="ref-card">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 1.05rem;">
+          What evidence should I save before reporting cybercrime?
+        </summary>
+        <p style="color: var(--muted); margin: 0.75rem 0 0;">
+          Save unedited full-screen screenshots showing URLs, usernames, timestamps, sender phone numbers/emails,
+          and all bank/payment transaction reference numbers.
+        </p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="shielda-logo.svg" alt="" width="22" height="22" aria-hidden="true" />
+        <p><strong>SHIELDA</strong> — Educational Cyber Safety Awareness</p>
+      </div>
+      <p class="footer-note">For emergencies or active financial fraud, contact your bank and local law enforcement immediately.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+  </script>
+</body>
+</html>
