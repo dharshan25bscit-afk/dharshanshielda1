@@ -167,6 +167,7 @@ const TOPICS = [
 const QUIZ_QUESTIONS = [
   {
     topicId: "phishing",
+    level: "beginner",
     topicLabel: "Phishing & Fake Messages",
     question: "You get an SMS from 'YourBank' saying your account will be closed in 1 hour unless you click a shortened link. What should you do?",
     options: [
@@ -180,6 +181,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "scams",
+    level: "beginner",
     topicLabel: "Online Scams & Payment Fraud",
     question: "A buyer on a marketplace sends you a QR code and says 'Scan this and enter your PIN to receive your payment.' What is happening?",
     options: [
@@ -193,6 +195,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "passwords",
+    level: "beginner",
     topicLabel: "Passwords & Multi-Factor Auth",
     question: "Which practice provides the strongest protection for your primary email account?",
     options: [
@@ -206,6 +209,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "malware",
+    level: "beginner",
     topicLabel: "Malware & Unsafe Downloads",
     question: "A website pop-up says 'Your browser is infected! Download CleanFix.exe now.' What is the safest action?",
     options: [
@@ -219,6 +223,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "privacy",
+    level: "beginner",
     topicLabel: "Privacy & Public Wi-Fi Risks",
     question: "You are at a café using free public Wi-Fi. Which activity should you avoid unless using mobile data or a trusted VPN?",
     options: [
@@ -232,6 +237,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "harassment",
+    level: "advanced",
     topicLabel: "Harassment & Impersonation",
     question: "Someone creates a fake account using your photos and threatens to message your contacts unless you pay them. What is the lawful first step?",
     options: [
@@ -245,6 +251,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "scams",
+    level: "advanced",
     topicLabel: "Online Scams & Payment Fraud",
     question: "If you already lost money to an online scam, what should you do right away?",
     options: [
@@ -258,6 +265,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "phishing",
+    level: "beginner",
     topicLabel: "Phishing & Fake Messages",
     question: "You accidentally entered your password on a fake login page. What should you do first?",
     options: [
@@ -271,6 +279,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "malware",
+    level: "advanced",
     topicLabel: "Mobile & Device Security",
     question: "A newly installed flashlight app asks for permission to read your SMS messages and contacts. What should you do?",
     options: [
@@ -284,6 +293,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "privacy",
+    level: "advanced",
     topicLabel: "Identity Theft & Privacy",
     question: "You receive an alert about a loan or credit card application you never made. What is the best lawful next step?",
     options: [
@@ -297,6 +307,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "scams",
+    level: "advanced",
     topicLabel: "Safe Online Banking",
     question: "Someone calls claiming to be from your bank's fraud team and asks for your 6-digit OTP to 'cancel' a transaction. What should you do?",
     options: [
@@ -310,6 +321,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     topicId: "harassment",
+    level: "advanced",
     topicLabel: "Social Media Safety",
     question: "A friend's social media account suddenly sends you a strange link saying 'Is this you in this video?' What should you do?",
     options: [
@@ -333,6 +345,7 @@ const topicSearch = document.getElementById("topic-search");
 const topicDetail = document.getElementById("topic-detail");
 const closeDetailBtn = document.getElementById("close-detail");
 
+const quizLevel = document.getElementById("quiz-level");
 const quizFilter = document.getElementById("quiz-filter");
 const restartQuizBtn = document.getElementById("restart-quiz");
 const retakeQuizBtn = document.getElementById("retake-quiz");
@@ -472,10 +485,16 @@ function populateQuizFilter() {
 
 function startQuiz() {
   const filterVal = quizFilter.value;
-  filteredQuiz =
-    filterVal === "all"
-      ? [...QUIZ_QUESTIONS]
-      : QUIZ_QUESTIONS.filter((q) => q.topicId === filterVal);
+  const levelVal = quizLevel ? quizLevel.value : "all";
+  filteredQuiz = QUIZ_QUESTIONS.filter((q) => {
+    const topicMatch = filterVal === "all" || q.topicId === filterVal;
+    const levelMatch = levelVal === "all" || q.level === levelVal;
+    return topicMatch && levelMatch;
+  });
+
+  if (filteredQuiz.length === 0) {
+    filteredQuiz = [...QUIZ_QUESTIONS];
+  }
 
   currentQuestionIdx = 0;
   score = 0;
@@ -494,7 +513,7 @@ function renderQuestion() {
   quizScoreEl.textContent = `Score: ${score}`;
   progressFill.style.width = `${(currentQuestionIdx / total) * 100}%`;
 
-  quizTopicTag.textContent = q.topicLabel;
+  quizTopicTag.textContent = `${q.topicLabel} • ${q.level === "advanced" ? "Advanced" : "Beginner"}`;
   quizQuestionEl.textContent = q.question;
   quizFeedbackEl.className = "quiz-feedback hidden";
   quizFeedbackEl.textContent = "";
@@ -582,6 +601,7 @@ function showQuizSummary() {
   }
 }
 
+if (quizLevel) quizLevel.addEventListener("change", startQuiz);
 quizFilter.addEventListener("change", startQuiz);
 restartQuizBtn.addEventListener("click", startQuiz);
 retakeQuizBtn.addEventListener("click", startQuiz);
