@@ -300,10 +300,28 @@ let currentQuestionIdx = 0;
 let score = 0;
 let answeredCurrent = false;
 
+const menuToggle = document.getElementById("menu-toggle");
+const primaryNav = document.getElementById("primary-nav");
+
+if (menuToggle && primaryNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = primaryNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+}
+
 // Navigation
 function switchView(viewName) {
   views.forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
   navButtons.forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
+  if (primaryNav && primaryNav.classList.contains("open")) {
+    primaryNav.classList.remove("open");
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 

@@ -66,6 +66,17 @@ function renderHabits() {
   });
 }
 
+const menuToggle = document.getElementById("menu-toggle");
+const primaryNav = document.getElementById("primary-nav");
+
+if (menuToggle && primaryNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = primaryNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+}
+
 signOutBtn.addEventListener("click", () => {
   sessionStorage.removeItem("shielda_user");
   window.location.href = "login.html";

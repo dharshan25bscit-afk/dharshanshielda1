@@ -20,7 +20,16 @@
         </div>
       </div>
 
-      <nav class="main-nav" aria-label="Primary navigation">
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >☰</button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
         <button class="nav-btn active" data-view="learn" type="button">Learn Topics</button>
         <button class="nav-btn" data-view="quiz" type="button">Test Concepts</button>
         <button class="nav-btn" data-view="reference" type="button">Quick Reference</button>
