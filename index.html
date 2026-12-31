@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIELDA — Cyber Safety Awareness &amp; Lawful Action Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🛡️</span>
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="learn" type="button">Learn Topics</button>
+        <button class="nav-btn" data-view="quiz" type="button">Test Concepts</button>
+        <button class="nav-btn" data-view="reference" type="button">Quick Reference</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Clear • Practical • Lawful</p>
+        <h1 id="hero-title">Understand Cyber Safety Without the Jargon</h1>
+        <p class="hero-sub">
+          Explore topic-specific explanations with real-world examples, test your knowledge,
+          and access a concise reference for lawful next steps when something goes wrong.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-jump="learn" type="button">Explore Topics</button>
+          <button class="btn btn-secondary" data-jump="reference" type="button">Emergency Reference</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Application overview">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-topics">6</span>
+          <span class="stat-label">Core Topics</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-questions">8</span>
+          <span class="stat-label">Quiz Scenarios</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Action Playbooks</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: LEARN TOPICS -->
+    <section id="view-learn" class="view active" aria-labelledby="learn-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="learn-heading">Cyber Safety Topics</h2>
+          <p class="section-sub">Select a topic to view clear explanations, real-world examples, and lawful next steps.</p>
+        </div>
+        <div class="search-box">
+          <label for="topic-search" class="sr-only">Search topics</label>
+          <input id="topic-search" type="search" placeholder="Search topics, red flags, or terms..." />
+        </div>
+      </div>
+
+      <div id="topics-grid" class="topics-grid" role="list"></div>
+
+      <!-- Topic Detail Drawer / Panel -->
+      <article id="topic-detail" class="topic-detail hidden" aria-live="polite">
+        <div class="detail-top">
+          <span id="detail-category" class="pill"></span>
+          <button id="close-detail" class="btn-icon" type="button" aria-label="Close topic details">✕</button>
+        </div>
+        <h3 id="detail-title"></h3>
+        <p id="detail-summary" class="detail-summary"></p>
+
+        <div class="detail-columns">
+          <div class="detail-box example-box">
+            <h4>Real-World Example</h4>
+            <p id="detail-example"></p>
+            <h5>Key Red Flags</h5>
+            <ul id="detail-flags"></ul>
+          </div>
+
+          <div class="detail-box action-box">
+            <h4>Prevention &amp; Lawful Next Steps</h4>
+            <h5>How to Stay Safe</h5>
+            <ul id="detail-prevention"></ul>
+            <h5>If It Happens to You (Lawful Steps)</h5>
+            <ol id="detail-lawful"></ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: TEST CONCEPTS (QUIZ) -->
+    <section id="view-quiz" class="view" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="quiz-heading">Test Key Concepts</h2>
+          <p class="section-sub">Practice spotting threats and choosing the right lawful response.</p>
+        </div>
+        <div class="quiz-controls">
+          <label for="quiz-filter" class="sr-only">Filter quiz by topic</label>
+          <select id="quiz-filter">
+            <option value="all">All Topics</option>
+          </select>
+          <button id="restart-quiz" class="btn btn-secondary" type="button">Restart Quiz</button>
+        </div>
+      </div>
+
+      <div id="quiz-card" class="quiz-card">
+        <div class="quiz-progress">
+          <span id="quiz-counter">Question 1 of 8</span>
+          <span id="quiz-score">Score: 0</span>
+        </div>
+        <div class="progress-bar" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <p id="quiz-topic-tag" class="pill"></p>
+        <h3 id="quiz-question"></h3>
+        <div id="quiz-options" class="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+
+        <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite"></div>
+
+        <div class="quiz-footer">
+          <button id="next-question" class="btn btn-primary hidden" type="button">Next Question</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="quiz-summary hidden" aria-live="polite">
+        <h3>Assessment Complete</h3>
+        <p id="summary-text"></p>
+        <div class="hero-actions">
+          <button id="retake-quiz" class="btn btn-primary" type="button">Retake Quiz</button>
+          <button class="btn btn-secondary" data-jump="learn" type="button">Review Topics</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CONCISE QUICK REFERENCE -->
+    <section id="view-reference" class="view" aria-labelledby="ref-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="ref-heading">Concise Quick Reference</h2>
+          <p class="section-sub">Immediate, lawful steps to take during or after a cyber incident.</p>
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <div class="ref-icon" aria-hidden="true">🎣</div>
+          <h3>Clicked a Suspicious Link</h3>
+          <ol>
+            <li><strong>Disconnect:</strong> Turn off Wi-Fi/mobile data if a file downloaded.</li>
+            <li><strong>Do not enter credentials:</strong> Close the page immediately.</li>
+            <li><strong>Change passwords:</strong> Use a clean device to update affected accounts.</li>
+            <li><strong>Scan device:</strong> Run built-in antivirus/security scan.</li>
+          </ol>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-icon" aria-hidden="true">💳</div>
+          <h3>Lost Money to a Scam</h3>
+          <ol>
+            <li><strong>Contact your bank/payment app:</strong> Request an immediate freeze or chargeback.</li>
+            <li><strong>Save evidence:</strong> Screenshot transaction IDs, chats, phone numbers, and URLs.</li>
+            <li><strong>File a cybercrime report:</strong> Report to your national cybercrime portal or local police.</li>
+            <li><strong>Beware recovery scams:</strong> Only official authorities or your bank can recover funds.</li>
+          </ol>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-icon" aria-hidden="true">🔐</div>
+          <h3>Account Hacked or Locked</h3>
+          <ol>
+            <li><strong>Use official recovery:</strong> Go directly to the platform's official help/recovery page.</li>
+            <li><strong>Revoke sessions:</strong> Log out of all unknown devices and revoke third-party app access.</li>
+            <li><strong>Enable MFA:</strong> Turn on app-based or hardware-key multi-factor authentication.</li>
+            <li><strong>Warn contacts:</strong> Let friends know if the attacker sent messages from your account.</li>
+          </ol>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-icon" aria-hidden="true">🛡️</div>
+          <h3>Harassment or Impersonation</h3>
+          <ol>
+            <li><strong>Do not engage:</strong> Avoid replying or escalating with the perpetrator.</li>
+            <li><strong>Preserve proof:</strong> Capture full-screen screenshots with dates, usernames, and URLs.</li>
+            <li><strong>Report &amp; block:</strong> Use the platform's built-in reporting and blocking tools.</li>
+            <li><strong>Seek lawful help:</strong> Escalate threats or extortion to local law enforcement.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="checklist-banner">
+        <h3>Evidence Preservation Checklist (Before Reporting)</h3>
+        <ul>
+          <li>Full URLs, email headers, or sender phone numbers</li>
+          <li>Transaction IDs, bank reference numbers, and timestamps</li>
+          <li>Unedited screenshots of messages, profiles, or pop-ups</li>
+          <li>A brief timeline of what happened and when</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>SHIELDA</strong> — Educational Cyber Safety Awareness</p>
+      <p class="footer-note">For emergencies or active financial fraud, contact your bank and local law enforcement immediately.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
