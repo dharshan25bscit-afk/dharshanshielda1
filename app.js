@@ -268,6 +268,58 @@ const QUIZ_QUESTIONS = [
     ],
     correct: 1,
     explanation: "Attackers test stolen passwords quickly. Changing your password on the official site and enabling MFA secures the account."
+  },
+  {
+    topicId: "malware",
+    topicLabel: "Mobile & Device Security",
+    question: "A newly installed flashlight app asks for permission to read your SMS messages and contacts. What should you do?",
+    options: [
+      "Allow all permissions so the app works faster.",
+      "Deny the unnecessary permissions and uninstall the app.",
+      "Restart your phone and allow it later.",
+      "Share your OTPs with the app."
+    ],
+    correct: 1,
+    explanation: "A flashlight app has no legitimate reason to read SMS or contacts. Excessive permissions are a common sign of spyware."
+  },
+  {
+    topicId: "privacy",
+    topicLabel: "Identity Theft & Privacy",
+    question: "You receive an alert about a loan or credit card application you never made. What is the best lawful next step?",
+    options: [
+      "Ignore it and hope it was a mistake.",
+      "Post your ID card online to prove who you are.",
+      "Contact your bank/credit bureau to place a fraud alert or freeze, and file an official cybercrime report.",
+      "Pay the first bill to avoid late fees."
+    ],
+    correct: 2,
+    explanation: "Unfamiliar credit or loan alerts can indicate identity theft. Freezing accounts and filing an official report protects you."
+  },
+  {
+    topicId: "scams",
+    topicLabel: "Safe Online Banking",
+    question: "Someone calls claiming to be from your bank's fraud team and asks for your 6-digit OTP to 'cancel' a transaction. What should you do?",
+    options: [
+      "Read the OTP aloud so they can cancel it.",
+      "Hang up immediately—banks never ask for your OTP—and call your bank's official number.",
+      "Send the OTP via SMS instead.",
+      "Give them your ATM PIN too."
+    ],
+    correct: 1,
+    explanation: "OTPs authorize transactions; they are never used to cancel them. Legitimate banks never ask for your OTP."
+  },
+  {
+    topicId: "harassment",
+    topicLabel: "Social Media Safety",
+    question: "A friend's social media account suddenly sends you a strange link saying 'Is this you in this video?' What should you do?",
+    options: [
+      "Click the link right away to check.",
+      "Enter your login details if it asks you to sign in.",
+      "Do not click the link; contact your friend through another channel to warn them their account may be hacked.",
+      "Forward the link to your group chat."
+    ],
+    correct: 2,
+    explanation: "Hijacked accounts often send 'Is this you?' phishing links to steal more logins. Verify with your friend separately."
   }
 ];
 
