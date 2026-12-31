@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suspicious Link Awareness — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="38" height="38" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >☰</button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Suspicious link navigation">
+        <a class="nav-btn nav-link" href="intro.html">Intro</a>
+        <a class="nav-btn nav-link" href="index.html">Learn &amp; Quiz</a>
+        <a class="nav-btn nav-link active" href="suspicious-links.html">Link Safety</a>
+        <a class="nav-btn nav-link" href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 3rem;">
+    <section class="hero" style="padding-top: 1rem;">
+      <div class="hero-content">
+        <p class="eyebrow">Think Before You Click</p>
+        <h1>Suspicious <span class="gradient-text">Link Awareness</span></h1>
+        <p class="hero-sub">
+          Attackers disguise harmful websites using look-alike domains, URL shorteners, and fake subdomains.
+          Learn how to read a link safely before clicking.
+        </p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-header">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Educational URL Red-Flag Checker</span>
+        </div>
+        <div class="auth-form">
+          <div class="form-group">
+            <label for="url-input">Paste a sample URL to inspect</label>
+            <input id="url-input" type="text" placeholder="e.g. http://bank-login.verify-now.xyz" />
+          </div>
+          <button id="check-url-btn" class="btn btn-primary" type="button">Inspect URL</button>
+          <div id="url-result" class="quiz-feedback hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 2rem;">
+      <div class="section-header">
+        <div>
+          <h2>Common Link Tricks &amp; Lawful Next Steps</h2>
+          <p class="section-sub">Spot these patterns before entering any password or payment detail.</p>
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3>1. Look-Alike Domains</h3>
+          <p style="color: var(--muted); margin: 0;">
+            Replacing letters with numbers or similar characters (e.g., <code>paypa1.com</code> instead of <code>paypal.com</code>).
+          </p>
+        </div>
+
+        <div class="ref-card">
+          <h3>2. Fake Subdomains</h3>
+          <p style="color: var(--muted); margin: 0;">
+            In <code>yourbank.com.login-check.xyz</code>, the real owner is <code>login-check.xyz</code>, not <code>yourbank.com</code>.
+          </p>
+        </div>
+
+        <div class="ref-card">
+          <h3>3. URL Shorteners</h3>
+          <p style="color: var(--muted); margin: 0;">
+            Links like <code>bit.ly/...</code> hide the final destination. Avoid clicking them in unexpected messages.
+          </p>
+        </div>
+
+        <div class="ref-card">
+          <h3>4. If You Already Clicked</h3>
+          <ol style="margin: 0; padding-left: 1.2rem; color: var(--muted);">
+            <li>Close the page without entering any data.</li>
+            <li>Disconnect internet if a file downloaded.</li>
+            <li>Change passwords from a clean device and run a security scan.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="shielda-logo.svg" alt="" width="22" height="22" aria-hidden="true" />
+        <p><strong>SHIELDA</strong> — Educational Cyber Safety Awareness</p>
+      </div>
+      <p class="footer-note">For emergencies or active financial fraud, contact your bank and local law enforcement immediately.</p>
+    </div>
+  </footer>
+
+  <script>
+    const urlInput = document.getElementById("url-input");
+    const checkBtn = document.getElementById("check-url-btn");
+    const resultEl = document.getElementById("url-result");
+
+    checkBtn.addEventListener("click", () => {
+      const raw = urlInput.value.trim();
+      if (!raw) {
+        resultEl.className = "quiz-feedback wrong";
+        resultEl.textContent = "Please enter a sample URL to inspect.";
+        resultEl.classList.remove("hidden");
+        return;
+      }
+
+      const flags = [];
+      if (raw.startsWith("http://")) flags.push("Uses unencrypted http:// instead of https://");
+      if (raw.includes("@")) flags.push("Contains '@' which can obscure the real destination");
+      if (/https?:\/\/\d+\.\d+\.\d+\.\d+/i.test(raw)) flags.push("Uses a raw IP address instead of a domain name");
+      if (/(bit\.ly|tinyurl\.com|t\.co|goo\.gl)/i.test(raw)) flags.push("Uses a URL shortener that hides the destination");
+      if (/\.(xyz|top|tk|ml|ga|cf)(\/|$)/i.test(raw)) flags.push("Uses a high-risk or uncommon top-level domain");
+
+      resultEl.classList.remove("hidden");
+      if (flags.length > 0) {
+        resultEl.className = "quiz-feedback wrong";
+        resultEl.innerHTML = `<strong>⚠️ Red Flags Detected:</strong><br />• ${flags.join("<br />• ")}`;
+      } else {
+        resultEl.className = "quiz-feedback correct";
+        resultEl.textContent = "No obvious syntax red flags found—still verify the exact domain spelling before signing in.";
+      }
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+  </script>
+</body>
+</html>
