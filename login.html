@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <div class="auth-card" role="region" aria-labelledby="login-title">
+      <div class="auth-brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="44" height="44" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <h1 id="login-title" class="auth-title">Welcome Back</h1>
+      <p class="auth-sub">Sign in with your username and password to continue.</p>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter your username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+              minlength="4"
+            />
+            <button
+              id="toggle-password"
+              class="toggle-pw"
+              type="button"
+              aria-label="Show password"
+            >Show</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input id="remember-me" type="checkbox" />
+            <span>Remember me</span>
+          </label>
+          <a class="auth-link" href="index.html">Continue as guest</a>
+        </div>
+
+        <p id="login-error" class="form-error hidden" role="alert"></p>
+
+        <button class="btn btn-primary btn-full" type="submit">Sign In</button>
+      </form>
+
+      <p class="auth-note">
+        Tip: Never reuse passwords across sites, and always check for <code>https://</code> before signing in.
+      </p>
+    </div>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
