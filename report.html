@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Report — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="38" height="38" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >☰</button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Report navigation">
+        <a class="nav-btn nav-link" href="intro.html">Intro</a>
+        <a class="nav-btn nav-link" href="index.html">Learn &amp; Quiz</a>
+        <a class="nav-btn nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-btn nav-link active" href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 3rem;">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Application Summary</p>
+        <h1 style="margin: 0 0 0.25rem;">Cyber Safety Learning Report</h1>
+        <p class="section-sub">Overview of your learning progress, quiz performance, and safety readiness.</p>
+      </div>
+      <button id="print-report" class="btn btn-primary" type="button">Print / Save Report</button>
+    </div>
+
+    <div class="hero-stats" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 2rem;">
+      <div class="stat-card">
+        <span class="stat-num" id="rep-topics">0/6</span>
+        <span class="stat-label">Topics Explored</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="rep-habits">0/4</span>
+        <span class="stat-label">Habits Checked</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="rep-attempts">0</span>
+        <span class="stat-label">Quiz Attempts</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="rep-best">—</span>
+        <span class="stat-label">Best Quiz Score</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="rep-users">0</span>
+        <span class="stat-label">Registered Learners</span>
+      </div>
+    </div>
+
+    <section class="topic-detail" style="margin-top: 0;">
+      <div class="detail-top">
+        <span class="pill">Quiz History</span>
+      </div>
+      <h2 style="margin: 0 0 0.75rem;">Recent Quiz Submissions</h2>
+      <div id="rep-scores-list" class="quiz-options"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="shielda-logo.svg" alt="" width="22" height="22" aria-hidden="true" />
+        <p><strong>SHIELDA</strong> — Educational Cyber Safety Awareness</p>
+      </div>
+      <p class="footer-note">For emergencies or active financial fraud, contact your bank and local law enforcement immediately.</p>
+    </div>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>
