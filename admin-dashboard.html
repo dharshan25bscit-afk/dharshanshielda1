@@ -118,9 +118,20 @@
         <p id="topic-msg" class="quiz-feedback correct hidden" style="margin-top: 1rem;" role="status"></p>
 
         <div class="hero-actions" style="margin-top: 1.25rem;">
-          <button class="btn btn-primary" type="submit">Publish Topic</button>
+          <button id="topic-submit-btn" class="btn btn-primary" type="submit">Publish Topic</button>
+          <button id="topic-cancel-edit" class="btn btn-secondary hidden" type="button">Cancel Edit</button>
         </div>
       </form>
+    </section>
+
+    <section style="padding-top: 2rem;">
+      <div class="section-header">
+        <div>
+          <h2>Manage Published Topics</h2>
+          <p class="section-sub">Update or delete custom topics you have added.</p>
+        </div>
+      </div>
+      <div id="custom-topics-list" class="ref-grid"></div>
     </section>
   </main>
 
