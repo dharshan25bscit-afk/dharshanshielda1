@@ -606,7 +606,51 @@ quizFilter.addEventListener("change", startQuiz);
 restartQuizBtn.addEventListener("click", startQuiz);
 retakeQuizBtn.addEventListener("click", startQuiz);
 
+// Daily Cyber Safety Tip
+const DAILY_TIPS = [
+  {
+    title: "Never share an OTP—even with 'support'",
+    body: "Banks and legitimate companies will never ask for your one-time passcode over phone, SMS, or chat."
+  },
+  {
+    title: "Type official URLs yourself",
+    body: "Instead of clicking links in urgent emails or texts, open a new tab and type the official website address."
+  },
+  {
+    title: "Turn on app-based MFA",
+    body: "An authenticator app or passkey blocks most account takeovers even if your password is leaked."
+  },
+  {
+    title: "You never enter a PIN to receive money",
+    body: "Scanning a QR code or entering a UPI/banking PIN authorizes sending money, never receiving it."
+  },
+  {
+    title: "Audit app permissions monthly",
+    body: "Remove SMS, contacts, or location access from apps that do not need them to function."
+  }
+];
+
+const dailyTipTitle = document.getElementById("daily-tip-title");
+const dailyTipBody = document.getElementById("daily-tip-body");
+const nextTipBtn = document.getElementById("next-tip-btn");
+let tipIndex = new Date().getDate() % DAILY_TIPS.length;
+
+function renderDailyTip() {
+  if (!dailyTipTitle || !dailyTipBody) return;
+  const tip = DAILY_TIPS[tipIndex];
+  dailyTipTitle.textContent = `💡 ${tip.title}`;
+  dailyTipBody.textContent = tip.body;
+}
+
+if (nextTipBtn) {
+  nextTipBtn.addEventListener("click", () => {
+    tipIndex = (tipIndex + 1) % DAILY_TIPS.length;
+    renderDailyTip();
+  });
+}
+
 // Initialize
+renderDailyTip();
 document.getElementById("stat-topics").textContent = TOPICS.length;
 document.getElementById("stat-questions").textContent = QUIZ_QUESTIONS.length;
 renderTopics();
