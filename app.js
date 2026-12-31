@@ -584,6 +584,21 @@ function showQuizSummary() {
   const pct = Math.round((score / total) * 100);
   summaryTextEl.textContent = `You scored ${score} out of ${total} (${pct}%). Review your correct and incorrect answers below:`;
 
+  if (typeof dbSaveQuizScore === "function") {
+    const activeUser =
+      sessionStorage.getItem("shielda_user") ||
+      localStorage.getItem("shielda_remembered_user") ||
+      "Guest";
+    dbSaveQuizScore({
+      username: activeUser,
+      score,
+      total,
+      percentage: pct,
+      topic: quizFilter.value,
+      level: quizLevel ? quizLevel.value : "all"
+    }).catch(() => {});
+  }
+
   const reviewEl = document.getElementById("quiz-review");
   if (reviewEl) {
     reviewEl.innerHTML = answerHistory
@@ -650,6 +665,9 @@ if (nextTipBtn) {
 }
 
 // Initialize
+if (typeof dbSeedQuestions === "function") {
+  dbSeedQuestions(QUIZ_QUESTIONS).catch(() => {});
+}
 const customTopics = JSON.parse(localStorage.getItem("shielda_custom_topics") || "[]");
 if (customTopics.length > 0) {
   TOPICS.push(...customTopics);
