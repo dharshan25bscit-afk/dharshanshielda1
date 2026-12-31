@@ -444,6 +444,12 @@ function openTopicDetail(topicId) {
   const topic = TOPICS.find((t) => t.id === topicId);
   if (!topic) return;
 
+  const viewed = JSON.parse(localStorage.getItem("shielda_viewed_topics") || "[]");
+  if (!viewed.includes(topicId)) {
+    viewed.push(topicId);
+    localStorage.setItem("shielda_viewed_topics", JSON.stringify(viewed));
+  }
+
   selectedTopicId = topicId;
   renderTopics(topicSearch.value);
 

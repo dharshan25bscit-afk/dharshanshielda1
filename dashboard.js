@@ -82,4 +82,25 @@ signOutBtn.addEventListener("click", () => {
   window.location.href = "login.html";
 });
 
+async function loadUserProgress() {
+  const topicsEl = document.getElementById("dash-topics-viewed");
+  const bestScoreEl = document.getElementById("dash-best-score");
+
+  const viewed = JSON.parse(localStorage.getItem("shielda_viewed_topics") || "[]");
+  if (topicsEl) {
+    topicsEl.textContent = `${viewed.length}/6`;
+  }
+
+  if (bestScoreEl && typeof dbGetQuizScores === "function") {
+    try {
+      const scores = await dbGetQuizScores();
+      if (scores.length > 0) {
+        const best = Math.max(...scores.map((s) => s.percentage));
+        bestScoreEl.textContent = `${best}%`;
+      }
+    } catch (_) {}
+  }
+}
+
 renderHabits();
+loadUserProgress();
