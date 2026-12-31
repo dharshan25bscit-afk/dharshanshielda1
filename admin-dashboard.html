@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="38" height="38" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Admin Control Center</span>
+        </div>
+      </div>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >☰</button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Admin navigation">
+        <a class="nav-btn nav-link" href="index.html">Public Site</a>
+        <a class="nav-btn nav-link active" href="admin-dashboard.html">Admin Dashboard</a>
+        <button id="admin-signout" class="nav-btn" type="button">Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 3rem;">
+    <section class="hero" style="padding-top: 1rem;">
+      <div class="hero-content">
+        <p class="eyebrow">Administrator Overview</p>
+        <h1>Welcome, <span id="admin-name" class="gradient-text">Admin</span></h1>
+        <p class="hero-sub">
+          Monitor SHIELDA educational content, quiz coverage, and registered learners.
+        </p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-header">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Platform Metrics</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-num">6</span>
+            <span class="stat-label">Topics</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">12</span>
+            <span class="stat-label">Quiz Items</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="admin-user-count">0</span>
+            <span class="stat-label">Registered</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 2rem;">
+      <div class="section-header">
+        <div>
+          <h2>Registered Learners</h2>
+          <p class="section-sub">Users registered in this browser via the registration page.</p>
+        </div>
+      </div>
+      <div id="admin-users-list" class="ref-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="shielda-logo.svg" alt="" width="22" height="22" aria-hidden="true" />
+        <p><strong>SHIELDA</strong> — Admin Control Center</p>
+      </div>
+      <p class="footer-note">Educational Cyber Safety Awareness Platform</p>
+    </div>
+  </footer>
+
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

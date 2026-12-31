@@ -43,5 +43,5 @@ adminForm.addEventListener("submit", (e) => {
   }
 
   sessionStorage.setItem("shielda_user", `${username} (Admin)`);
-  window.location.href = "dashboard.html";
+  window.location.href = "admin-dashboard.html";
 });
