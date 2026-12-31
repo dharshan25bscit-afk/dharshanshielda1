@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Cyber Safety — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="38" height="38" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >☰</button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Introduction navigation">
+        <a class="nav-btn nav-link active" href="intro.html">Intro</a>
+        <a class="nav-btn nav-link" href="index.html">Learn &amp; Quiz</a>
+        <a class="nav-btn nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-btn nav-link" href="login.html">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 3rem;">
+    <section class="hero" style="padding-top: 1rem;">
+      <div class="hero-content">
+        <p class="eyebrow">Start Here</p>
+        <h1>What Is <span class="gradient-text">Cyber Safety</span>?</h1>
+        <p class="hero-sub">
+          Cyber safety is the practice of protecting your accounts, devices, money, and personal
+          information online—and knowing the calm, lawful steps to take if something goes wrong.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html">Explore Topics</a>
+          <a class="btn btn-secondary" href="register.html">Create Account</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-header">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Three Pillars of Cyber Safety</span>
+        </div>
+        <div class="panel-highlights">
+          <div class="highlight-item">
+            <span aria-hidden="true">🛡️</span>
+            <div>
+              <strong>1. Prevent</strong>
+              <span>Use strong unique passwords, MFA, and official apps</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span aria-hidden="true">🔍</span>
+            <div>
+              <strong>2. Recognize</strong>
+              <span>Spot urgency, fake links, and unusual payment requests</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span aria-hidden="true">⚖️</span>
+            <div>
+              <strong>3. Respond Lawfully</strong>
+              <span>Preserve evidence, contact your bank, and report officially</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 2rem;">
+      <div class="section-header">
+        <div>
+          <h2>Common Myths vs. Reality</h2>
+          <p class="section-sub">Clearing up misconceptions that often lead to poor decisions.</p>
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3>Myth: "I have nothing worth stealing."</h3>
+          <p style="color: var(--muted); margin: 0;">
+            <strong>Reality:</strong> Attackers target everyday accounts for banking access,
+            identity theft, or using your profile to scam your contacts.
+          </p>
+        </div>
+
+        <div class="ref-card">
+          <h3>Myth: "If I get scammed, nothing can be done."</h3>
+          <p style="color: var(--muted); margin: 0;">
+            <strong>Reality:</strong> Acting quickly—freezing accounts, saving screenshots, and
+            filing an official cybercrime report—gives authorities the best chance to help.
+          </p>
+        </div>
+
+        <div class="ref-card">
+          <h3>Myth: "Only tech experts can stay safe."</h3>
+          <p style="color: var(--muted); margin: 0;">
+            <strong>Reality:</strong> A few simple habits—like enabling MFA and verifying links
+            before clicking—stop the vast majority of common attacks.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="shielda-logo.svg" alt="" width="22" height="22" aria-hidden="true" />
+        <p><strong>SHIELDA</strong> — Educational Cyber Safety Awareness</p>
+      </div>
+      <p class="footer-note">For emergencies or active financial fraud, contact your bank and local law enforcement immediately.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+  </script>
+</body>
+</html>
