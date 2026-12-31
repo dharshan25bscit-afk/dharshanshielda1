@@ -650,6 +650,10 @@ if (nextTipBtn) {
 }
 
 // Initialize
+const customTopics = JSON.parse(localStorage.getItem("shielda_custom_topics") || "[]");
+if (customTopics.length > 0) {
+  TOPICS.push(...customTopics);
+}
 renderDailyTip();
 document.getElementById("stat-topics").textContent = TOPICS.length;
 document.getElementById("stat-questions").textContent = QUIZ_QUESTIONS.length;

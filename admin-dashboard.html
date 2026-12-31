@@ -76,6 +76,52 @@
       </div>
       <div id="admin-users-list" class="ref-grid"></div>
     </section>
+
+    <section style="padding-top: 2rem;">
+      <div class="section-header">
+        <div>
+          <h2>Add New Learning Topic</h2>
+          <p class="section-sub">Publish a new cyber safety topic to the public learning hub.</p>
+        </div>
+      </div>
+
+      <form id="add-topic-form" class="topic-detail" style="margin-top: 0;">
+        <div class="detail-columns">
+          <div class="form-group">
+            <label for="topic-title">Topic Title</label>
+            <input id="topic-title" type="text" placeholder="e.g. AI Voice Cloning Scams" required />
+          </div>
+          <div class="form-group">
+            <label for="topic-category">Category</label>
+            <input id="topic-category" type="text" placeholder="e.g. Emerging Threats" required />
+          </div>
+          <div class="form-group">
+            <label for="topic-icon">Icon (Emoji)</label>
+            <input id="topic-icon" type="text" value="🛡️" maxlength="4" />
+          </div>
+          <div class="form-group">
+            <label for="topic-short">Short Summary</label>
+            <input id="topic-short" type="text" placeholder="One-sentence card description" required />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="topic-summary">Full Explanation</label>
+          <input id="topic-summary" type="text" placeholder="Clear, jargon-free explanation" required />
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="topic-example">Real-World Example</label>
+          <input id="topic-example" type="text" placeholder="Describe what the threat looks like" required />
+        </div>
+
+        <p id="topic-msg" class="quiz-feedback correct hidden" style="margin-top: 1rem;" role="status"></p>
+
+        <div class="hero-actions" style="margin-top: 1.25rem;">
+          <button class="btn btn-primary" type="submit">Publish Topic</button>
+        </div>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
