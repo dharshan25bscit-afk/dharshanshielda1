@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="shielda-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M32 5L11 13.5V30.5C11 44.2 20.1 55.6 32 59C43.9 55.6 53 44.2 53 30.5V13.5L32 5Z"
+    fill="url(#shielda-grad)"
+    fill-opacity="0.16"
+    stroke="url(#shielda-grad)"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M23 32.5L29 38.5L41.5 25"
+    stroke="url(#shielda-grad)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
