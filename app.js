@@ -367,6 +367,7 @@ function renderTopics(query = "") {
         <p>${topic.short}</p>
       </div>
       <span class="topic-cta">View explanation &amp; lawful steps →</span>
+      <a class="auth-link" href="topic.html?id=${topic.id}" style="font-size: 0.82rem; margin-top: 0.35rem;" onclick="event.stopPropagation()">Open dedicated page ↗</a>
     `;
     card.addEventListener("click", () => openTopicDetail(topic.id));
     topicsGrid.appendChild(card);

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topic Learning — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="38" height="38" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >☰</button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Topic navigation">
+        <a class="nav-btn nav-link" href="intro.html">Intro</a>
+        <a class="nav-btn nav-link" href="index.html">All Topics</a>
+        <a class="nav-btn nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-btn nav-link" href="login.html">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 3rem;">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Topic-Wise Learning Page</p>
+        <h1 id="page-topic-title" style="margin: 0;">Loading topic...</h1>
+      </div>
+      <div id="topic-switcher" class="quiz-controls"></div>
+    </div>
+
+    <article class="topic-detail" style="margin-top: 1rem;">
+      <div class="detail-top">
+        <span id="page-topic-category" class="pill"></span>
+        <a class="auth-link" href="index.html">← Back to All Topics</a>
+      </div>
+      <p id="page-topic-summary" class="detail-summary"></p>
+
+      <div class="detail-columns">
+        <div class="detail-box example-box">
+          <h4>Real-World Example</h4>
+          <p id="page-topic-example"></p>
+          <h5>Key Red Flags</h5>
+          <ul id="page-topic-flags"></ul>
+        </div>
+
+        <div class="detail-box action-box">
+          <h4>Prevention &amp; Lawful Next Steps</h4>
+          <h5>How to Stay Safe</h5>
+          <ul id="page-topic-prevention"></ul>
+          <h5>If It Happens to You (Lawful Steps)</h5>
+          <ol id="page-topic-lawful"></ol>
+        </div>
+      </div>
+
+      <div class="hero-actions" style="margin-top: 1.5rem;">
+        <a class="btn btn-primary" href="index.html#view-quiz">Test Your Knowledge</a>
+        <a class="btn btn-secondary" href="dashboard.html">Go to Dashboard</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="shielda-logo.svg" alt="" width="22" height="22" aria-hidden="true" />
+        <p><strong>SHIELDA</strong> — Educational Cyber Safety Awareness</p>
+      </div>
+      <p class="footer-note">For emergencies or active financial fraud, contact your bank and local law enforcement immediately.</p>
+    </div>
+  </footer>
+
+  <script src="topic.js"></script>
+</body>
+</html>
