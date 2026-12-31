@@ -380,7 +380,7 @@ if (menuToggle && primaryNav) {
 }
 
 // Navigation
-function switchView(viewName) {
+function switchView(viewName, scrollToView = false) {
   views.forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
   navButtons.forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
   if (primaryNav && primaryNav.classList.contains("open")) {
@@ -390,15 +390,20 @@ function switchView(viewName) {
       menuToggle.textContent = "☰";
     }
   }
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const targetView = document.getElementById(`view-${viewName}`);
+  if (scrollToView && targetView) {
+    targetView.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 navButtons.forEach((btn) => {
-  btn.addEventListener("click", () => switchView(btn.dataset.view));
+  btn.addEventListener("click", () => switchView(btn.dataset.view, false));
 });
 
 jumpButtons.forEach((btn) => {
-  btn.addEventListener("click", () => switchView(btn.dataset.jump));
+  btn.addEventListener("click", () => switchView(btn.dataset.jump, true));
 });
 
 // Render Topics
