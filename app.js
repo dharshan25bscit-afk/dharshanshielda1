@@ -353,6 +353,7 @@ let filteredQuiz = [...QUIZ_QUESTIONS];
 let currentQuestionIdx = 0;
 let score = 0;
 let answeredCurrent = false;
+let answerHistory = [];
 
 const menuToggle = document.getElementById("menu-toggle");
 const primaryNav = document.getElementById("primary-nav");
@@ -478,6 +479,7 @@ function startQuiz() {
 
   currentQuestionIdx = 0;
   score = 0;
+  answerHistory = [];
   quizSummary.classList.add("hidden");
   quizCard.classList.remove("hidden");
   renderQuestion();
@@ -521,7 +523,16 @@ function selectOption(selectedIdx, clickedBtn) {
     if (idx === q.correct) btn.classList.add("correct");
   });
 
-  if (selectedIdx === q.correct) {
+  const isCorrect = selectedIdx === q.correct;
+  answerHistory.push({
+    question: q.question,
+    chosen: q.options[selectedIdx],
+    correctAnswer: q.options[q.correct],
+    isCorrect,
+    explanation: q.explanation
+  });
+
+  if (isCorrect) {
     score += 1;
     quizScoreEl.textContent = `Score: ${score}`;
     quizFeedbackEl.className = "quiz-feedback correct";
@@ -552,7 +563,23 @@ function showQuizSummary() {
   quizSummary.classList.remove("hidden");
   const total = filteredQuiz.length;
   const pct = Math.round((score / total) * 100);
-  summaryTextEl.textContent = `You scored ${score} out of ${total} (${pct}%). Review any missed topics or check the Quick Reference for lawful action steps.`;
+  summaryTextEl.textContent = `You scored ${score} out of ${total} (${pct}%). Review your correct and incorrect answers below:`;
+
+  const reviewEl = document.getElementById("quiz-review");
+  if (reviewEl) {
+    reviewEl.innerHTML = answerHistory
+      .map(
+        (item, i) => `
+        <div class="quiz-feedback ${item.isCorrect ? "correct" : "wrong"}" style="margin-top: 0;">
+          <strong>Q${i + 1}: ${item.isCorrect ? "✅ Correct" : "❌ Incorrect"}</strong> — ${item.question}<br />
+          <span style="font-size: 0.88rem;">Your answer: ${item.chosen}</span><br />
+          ${!item.isCorrect ? `<span style="font-size: 0.88rem;"><strong>Correct answer:</strong> ${item.correctAnswer}</span><br />` : ""}
+          <span style="font-size: 0.85rem; color: var(--muted);">${item.explanation}</span>
+        </div>
+      `
+      )
+      .join("");
+  }
 }
 
 quizFilter.addEventListener("change", startQuiz);
