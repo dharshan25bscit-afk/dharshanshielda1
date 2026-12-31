@@ -1,7 +1,13 @@
 # SHIELDA — Cyber Safety Awareness & Lawful Action Guide
 
 ## Description
-**SHIELDA** is an accessible, zero-dependency cyber safety awareness application designed to eliminate confusion during online threats. It provides plain-language, topic-specific explanations with real-world examples, interactive concept testing (beginner & advanced quizzes), a personal readiness dashboard, and a concise quick-reference guide for lawful next steps.
+Lack of accessible awareness about cyber safety often leads to confusion or poor decisions during online threats. **SHIELDA** is an accessible, zero-dependency cyber safety awareness application that offers clear educational content to help users understand cyber issues and take possible lawful next steps.
+
+Through topic-specific explanations with real-world examples, interactive beginner and advanced quizzes, a personal readiness dashboard, and a concise quick-reference guide, users can:
+- Understand core cyber safety concepts (Phishing, Passwords & MFA, Online Scams, Malware, Privacy, Harassment, Mobile Security, and Safe Banking).
+- Test their knowledge with instant feedback and answer reviews.
+- Access immediate, lawful action playbooks and evidence-preservation checklists when an incident occurs.
+- Track personal safety habits, quiz scores, and learning progress—both on the web and as an Android APK.
 
 ---
 
