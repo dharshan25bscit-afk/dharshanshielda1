@@ -38,5 +38,13 @@ registerForm.addEventListener("submit", (e) => {
   localStorage.setItem("shielda_users", JSON.stringify(users));
   localStorage.setItem("shielda_remembered_user", username);
 
-  window.location.href = "login.html";
+  if (typeof dbSaveUser === "function") {
+    dbSaveUser({ fullname, username, email })
+      .catch(() => {})
+      .finally(() => {
+        window.location.href = "login.html";
+      });
+  } else {
+    window.location.href = "login.html";
+  }
 });

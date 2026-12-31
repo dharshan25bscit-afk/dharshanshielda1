@@ -6,24 +6,35 @@ const signOutBtn = document.getElementById("admin-signout");
 const activeAdmin = sessionStorage.getItem("shielda_user") || "Administrator";
 adminNameEl.textContent = activeAdmin;
 
-const registeredUsers = JSON.parse(localStorage.getItem("shielda_users") || "[]");
-userCountEl.textContent = registeredUsers.length;
+async function loadRegisteredUsers() {
+  let registeredUsers = JSON.parse(localStorage.getItem("shielda_users") || "[]");
+  if (typeof dbGetAllUsers === "function") {
+    try {
+      const dbUsers = await dbGetAllUsers();
+      if (dbUsers.length > 0) registeredUsers = dbUsers;
+    } catch (_) {}
+  }
 
-if (registeredUsers.length === 0) {
-  usersListEl.innerHTML = `<div class="ref-card"><p style="color: var(--muted); margin: 0;">No registered users yet. New sign-ups from <code>register.html</code> will appear here.</p></div>`;
-} else {
-  usersListEl.innerHTML = registeredUsers
-    .map(
-      (u) => `
-      <div class="ref-card">
-        <span class="pill" style="margin-bottom: 0.5rem;">Learner</span>
-        <h3 style="margin: 0 0 0.25rem;">${u.fullname}</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">@${u.username} • ${u.email}</p>
-      </div>
-    `
-    )
-    .join("");
+  userCountEl.textContent = registeredUsers.length;
+
+  if (registeredUsers.length === 0) {
+    usersListEl.innerHTML = `<div class="ref-card"><p style="color: var(--muted); margin: 0;">No registered users yet. New sign-ups from <code>register.html</code> will appear here.</p></div>`;
+  } else {
+    usersListEl.innerHTML = registeredUsers
+      .map(
+        (u) => `
+        <div class="ref-card">
+          <span class="pill" style="margin-bottom: 0.5rem;">Learner</span>
+          <h3 style="margin: 0 0 0.25rem;">${u.fullname}</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">@${u.username} • ${u.email}</p>
+        </div>
+      `
+      )
+      .join("");
+  }
 }
+
+loadRegisteredUsers();
 
 const addTopicForm = document.getElementById("add-topic-form");
 const topicMsgEl = document.getElementById("topic-msg");
