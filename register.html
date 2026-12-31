@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <div class="auth-card" role="region" aria-labelledby="register-title">
+      <div class="auth-brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="44" height="44" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <h1 id="register-title" class="auth-title">Create Account</h1>
+      <p class="auth-sub">Register to personalize your cyber safety learning experience.</p>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="reg-fullname">Full Name</label>
+          <input
+            id="reg-fullname"
+            name="fullname"
+            type="text"
+            autocomplete="name"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input
+            id="reg-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Choose a username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input
+            id="reg-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input
+            id="reg-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="At least 6 characters"
+            required
+            minlength="6"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm">Confirm Password</label>
+          <input
+            id="reg-confirm"
+            name="confirm"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Re-enter your password"
+            required
+            minlength="6"
+          />
+        </div>
+
+        <p id="register-error" class="form-error hidden" role="alert"></p>
+
+        <button class="btn btn-primary btn-full" type="submit">Create Account</button>
+      </form>
+
+      <p class="auth-note">
+        Already have an account? <a class="auth-link" href="login.html">Sign In</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="register.js"></script>
+</body>
+</html>
