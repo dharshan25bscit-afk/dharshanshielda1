@@ -31,24 +31,26 @@ const TOPICS = [
     icon: "🔐",
     category: "Account Security",
     title: "Passwords & Multi-Factor Auth",
-    short: "Protecting your accounts from credential stuffing and unauthorized logins.",
+    short: "Protecting your accounts from credential stuffing, brute-force, and unauthorized logins.",
     summary:
-      "Reusing the same password across websites means a single data breach exposes all your accounts. Strong, unique passwords paired with Multi-Factor Authentication (MFA) block most automated attacks.",
+      "Reusing the same password across websites means a single data breach exposes all your accounts. Strong, unique passphrases (12+ characters) paired with Multi-Factor Authentication (MFA) or passkeys block over 99% of automated account takeovers.",
     example:
-      "An attacker uses a leaked password from an old shopping site to log into your primary email and reset your banking password.",
+      "Weak: 'Rahul@1998' reused on 5 sites. Strong: 'cedar-velvet-orbit-74!' stored in a password manager, plus an authenticator app or hardware passkey.",
     flags: [
       "Unexpected 'new login' or 'password reset' notifications",
-      "Using short passwords, birthdates, or the same password on multiple sites",
-      "Relying only on SMS codes when authenticator apps or passkeys are available"
+      "Using short passwords, birthdates, names, or the same password on multiple sites",
+      "Relying only on SMS codes when authenticator apps or passkeys are available",
+      "Sharing one-time passcodes (OTPs) with anyone over phone, chat, or email"
     ],
     prevention: [
-      "Use a reputable password manager to generate unique 12+ character passwords.",
-      "Enable app-based MFA (e.g., authenticator app) or passkeys.",
-      "Never share one-time passcodes (OTPs) with anyone."
+      "Use a reputable password manager to generate unique 12–16+ character passwords or random 4-word passphrases.",
+      "Enable app-based MFA (e.g., authenticator app) or passkeys on email, banking, and social accounts.",
+      "Never share one-time passcodes (OTPs) or approve unexpected MFA push prompts.",
+      "Check if your email appeared in a known data breach and rotate any exposed passwords immediately."
     ],
     lawful: [
       "Use the platform's official account recovery page immediately.",
-      "Log out of all active sessions and revoke unknown connected apps.",
+      "Log out of all active sessions and revoke unknown connected third-party apps.",
       "Change passwords on any other site that shared the same password.",
       "Report unauthorized access to the platform and local cybercrime authorities if financial or identity harm occurred."
     ]
