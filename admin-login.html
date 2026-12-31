@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <div class="auth-card" role="region" aria-labelledby="admin-login-title">
+      <div class="auth-brand" style="justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="44" height="44" />
+          <div>
+            <span class="brand-name">SHIELDA</span>
+            <span class="brand-tag">Cyber Safety Awareness</span>
+          </div>
+        </div>
+        <span class="pill">Admin Portal</span>
+      </div>
+
+      <h1 id="admin-login-title" class="auth-title">Administrator Sign In</h1>
+      <p class="auth-sub">Authorized personnel only. Enter your admin credentials to continue.</p>
+
+      <form id="admin-login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="admin-username">Admin Username</label>
+          <input
+            id="admin-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter admin username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <div class="password-wrap">
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter admin password"
+              required
+              minlength="6"
+            />
+            <button
+              id="toggle-admin-pw"
+              class="toggle-pw"
+              type="button"
+              aria-label="Show password"
+            >Show</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-code">Security Passcode (MFA)</label>
+          <input
+            id="admin-code"
+            name="code"
+            type="text"
+            inputmode="numeric"
+            placeholder="6-digit authenticator code"
+            maxlength="6"
+          />
+        </div>
+
+        <p id="admin-error" class="form-error hidden" role="alert"></p>
+
+        <button class="btn btn-primary btn-full" type="submit">Sign In as Admin</button>
+      </form>
+
+      <p class="auth-note">
+        Standard user? <a class="auth-link" href="login.html">User Sign In</a> •
+        <a class="auth-link" href="index.html">Back to Home</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="admin-login.js"></script>
+</body>
+</html>
