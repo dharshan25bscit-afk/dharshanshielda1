@@ -134,6 +134,14 @@
         </div>
       </div>
     </section>
+
+    <section class="checklist-banner" aria-labelledby="safe-browsing-title" style="margin-top: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+        <h2 id="safe-browsing-title" style="margin: 0; font-size: 1.2rem;">✅ Safe Browsing Checklist</h2>
+        <span id="browsing-progress" class="pill">0 / 5 checked</span>
+      </div>
+      <div id="browsing-checklist" style="display: grid; gap: 0.55rem;"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -186,6 +194,39 @@
         menuToggle.textContent = isOpen ? "✕" : "☰";
       });
     }
+
+    const BROWSING_ITEMS = [
+      "Check for https:// and no certificate warnings before entering data",
+      "Verify the exact domain spelling before signing in",
+      "Keep your web browser and extensions updated",
+      "Download files only from official developer websites or app stores",
+      "Close fake 'Device infected!' or 'You won!' pop-ups without clicking inside them"
+    ];
+    const browsingList = document.getElementById("browsing-checklist");
+    const browsingProgress = document.getElementById("browsing-progress");
+    let checkedBrowsing = JSON.parse(localStorage.getItem("shielda_browsing_checklist") || "[]");
+
+    function renderBrowsingChecklist() {
+      browsingProgress.textContent = `${checkedBrowsing.length} / ${BROWSING_ITEMS.length} checked`;
+      browsingList.innerHTML = "";
+      BROWSING_ITEMS.forEach((text, idx) => {
+        const label = document.createElement("label");
+        label.className = "checkbox-label";
+        label.innerHTML = `<input type="checkbox" ${checkedBrowsing.includes(idx) ? "checked" : ""} /> <span>${text}</span>`;
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            if (!checkedBrowsing.includes(idx)) checkedBrowsing.push(idx);
+          } else {
+            checkedBrowsing = checkedBrowsing.filter((i) => i !== idx);
+          }
+          localStorage.setItem("shielda_browsing_checklist", JSON.stringify(checkedBrowsing));
+          browsingProgress.textContent = `${checkedBrowsing.length} / ${BROWSING_ITEMS.length} checked`;
+        });
+        browsingList.appendChild(label);
+      });
+    }
+    renderBrowsingChecklist();
   </script>
 </body>
 </html>
