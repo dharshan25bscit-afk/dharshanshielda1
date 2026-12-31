@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SHIELDA</title>
+  <link rel="icon" type="image/svg+xml" href="shielda-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="shielda-logo.svg" alt="SHIELDA logo" width="38" height="38" />
+        <div>
+          <span class="brand-name">SHIELDA</span>
+          <span class="brand-tag">Cyber Safety Awareness</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Dashboard navigation">
+        <a class="nav-btn nav-link" href="index.html">Home</a>
+        <a class="nav-btn nav-link active" href="dashboard.html">Dashboard</a>
+        <button id="sign-out-btn" class="nav-btn" type="button">Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 3rem;">
+    <section class="hero" style="padding-top: 1rem;">
+      <div class="hero-content">
+        <p class="eyebrow">Personal Safety Hub</p>
+        <h1>Welcome, <span id="dash-username" class="gradient-text">Guest</span></h1>
+        <p class="hero-sub">
+          Track your cyber safety habits, review topics, and access lawful incident playbooks anytime.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html">Open Learning Hub</a>
+          <a class="btn btn-secondary" href="login.html">Switch Account</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-header">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Your Readiness Summary</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-num" id="dash-habits-done">0/4</span>
+            <span class="stat-label">Habits Checked</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">6</span>
+            <span class="stat-label">Safety Topics</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Playbooks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 2rem;">
+      <div class="section-header">
+        <div>
+          <h2>Personal Cyber Safety Checklist</h2>
+          <p class="section-sub">Check off the core habits you have completed. Progress is saved in your browser.</p>
+        </div>
+      </div>
+
+      <div id="habit-list" class="ref-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="shielda-logo.svg" alt="" width="22" height="22" aria-hidden="true" />
+        <p><strong>SHIELDA</strong> — Educational Cyber Safety Awareness</p>
+      </div>
+      <p class="footer-note">For emergencies or active financial fraud, contact your bank and local law enforcement immediately.</p>
+    </div>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
